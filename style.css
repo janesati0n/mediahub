@@ -1,0 +1,119 @@
+/* MEDIAHUB – jediný spoločný CSS súbor. Navrhnuté pre TV 16:9 (1080p aj 4K). */
+:root{color-scheme:dark;--bg:#091625;--panel:#122439;--card:#0c1c2e;--border:#27405a;--text:#f3f7fc;--muted:#9caec5;--blue:#6fc9ff;--mint:#65dfc2;--amber:#f3bc66;--space:clamp(10px,1vw,23px)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:'Segoe UI',Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse 95% 70% at 10% -20%,#18324f 0%,transparent 70%),var(--bg)}
+.mediahub{display:flex;flex-direction:column;max-width:none;height:100vh;height:100dvh;margin:0 auto;padding:clamp(11px,1vw,25px);gap:var(--space)}
+/* Hlavička je zámerne bez farebného pruhu na celú šírku. */
+.topbar{display:flex;align-items:center;justify-content:space-between;flex:0 0 clamp(52px,5.7vh,130px);min-height:0;padding:0 clamp(3px,.65vw,16px)}
+.logo{height:100%;max-width:min(25vw,180px);object-fit:contain;object-position:left center;filter:drop-shadow(0 0 12px #fff1)}
+.datetime{text-align:right;white-space:nowrap}
+#date{color:#afc2d7;font-size:clamp(12px,.8vw,27px);font-weight:550;text-transform:capitalize}
+#clock{display:block;font-size:clamp(27px,2.15vw,85px);font-weight:800;line-height:1.05;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+.layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:var(--space)}
+.news,.sidebar,.canteen,.buses{display:flex;flex-direction:column;min-height:0;min-width:0}
+.sidebar{gap:var(--space)}.canteen{flex:1.65 1 0}.buses{flex:1 1 0}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:0 0 clamp(30px,3.4vh,62px);min-height:0;padding:0 3px clamp(7px,.62vh,12px)}
+.section-head h1,.section-head h2{display:flex;align-items:center;gap:clamp(7px,.6vw,15px);min-width:0;margin:0;font-size:clamp(15px,1.18vw,27px);letter-spacing:.05em;line-height:1.15;font-weight:850;white-space:nowrap}
+.head-dot{flex:none;width:clamp(8px,.52vw,12px);height:clamp(8px,.52vw,12px);border-radius:3px}.head-dot.blue{background:var(--blue);box-shadow:0 0 12px #6fc9ff77}.head-dot.mint{background:var(--mint);box-shadow:0 0 12px #65dfc277}.head-dot.amber{background:var(--amber);box-shadow:0 0 12px #ffc87966}
+.hint{font-size:clamp(10px,.72vw,16px);font-weight:760;letter-spacing:.075em;color:#8fa7bf;white-space:nowrap}
+.panel{background:linear-gradient(145deg,#15283e,#102136);border:1px solid var(--border);border-radius:clamp(12px,.9vw,22px);min-height:0;box-shadow:0 12px 26px #0003}
+/* Plagáty sa NEDEFORMUJÚ. Rozostrené pozadie vyplní priestor pri inom pomere strán. */
+.poster-stage{position:relative;flex:1;min-height:0;border-radius:clamp(12px,1vw,24px);border:1px solid #294662;overflow:hidden;background:#0a1b2d;display:grid;place-items:center;isolation:isolate}
+.poster-stage::before{content:"";position:absolute;inset:-36px;background-image:var(--poster-backdrop);background-position:center;background-size:cover;filter:blur(27px) brightness(.34);transform:scale(1.06);z-index:-1;opacity:.85}
+#poster-image{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+#poster-image[hidden]{display:none}
+.poster-empty{position:relative;z-index:2;max-width:450px;padding:30px;color:#d7e5f7;line-height:1.65;text-align:center}
+.poster-bar{position:absolute;bottom:0;left:0;right:0;height:clamp(3px,.3vw,6px);background:#ffffff21}
+#poster-progress{width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--mint))}
+.poster-foot{display:flex;justify-content:center;align-items:center;min-height:clamp(22px,2.7vh,38px);padding:7px 5px 0}
+.poster-dots{display:flex;align-items:center;gap:7px}.poster-dot{width:clamp(8px,.53vw,13px);height:clamp(8px,.53vw,13px);border:0;padding:0;border-radius:15px;background:#47617a;cursor:pointer}.poster-dot.active{width:clamp(26px,2vw,45px);background:var(--blue)}
+/* Jedáleň podľa Gemini: tmavý podklad, modrá čiara, oranžové nadpisy,
+   názvy jedál vľavo a alergény vpravo. Dva dni vedľa seba sa zmestia na TV. */
+.menu-panel{flex:1;min-height:0;overflow:hidden}
+.menu-content{height:100%;padding:clamp(8px,.65vw,16px);overflow:hidden}
+.menu-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:100%;gap:clamp(8px,.65vw,16px)}
+.day-block{min-width:0;min-height:0;background:#0f172a;border-radius:8px;border-left:3px solid #38bdf8;padding:clamp(8px,.65vw,14px);overflow-y:auto;scrollbar-width:none}
+.day-block::-webkit-scrollbar{display:none}
+.day-header{font-size:clamp(12px,.94vw,22px);font-weight:800;color:#38bdf8;margin-bottom:clamp(5px,.35vw,10px);text-transform:uppercase;line-height:1.25}
+.menu-category-title{font-size:clamp(10px,.76vw,17px);font-weight:700;color:#f59e0b;margin-top:clamp(6px,.44vw,11px);margin-bottom:clamp(3px,.27vw,7px);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #1e293b;padding-bottom:3px}
+.menu-category-title.diet{color:#68d7b8}
+.menu-list{list-style:none;padding:0;margin:0}
+.menu-item{font-size:clamp(11px,.76vw,19px);color:#f1f5f9;padding:clamp(1px,.09vw,3px) 0;line-height:1.25;display:flex;align-items:flex-start;justify-content:space-between;gap:5px}
+.menu-food{min-width:0;overflow-wrap:break-word}
+.allergens{font-size:clamp(9px,.64vw,16px);color:#94a3b8;font-weight:600;margin-left:4px;white-space:nowrap;flex:none}
+.menu-empty{font-style:italic;color:#94a3b8}
+.menu-allergens-summary{color:#94a3b8;font-size:clamp(9px,.62vw,16px);padding-top:4px}
+.menu-message{display:grid;place-items:center;height:100%;text-align:center;color:#d6e2ee;font-size:clamp(13px,.9vw,20px);line-height:1.5;padding:14px}
+/* Odchody sú čítané z jedinej upraviteľnej tabuľky v js/buses.js. */
+.buses-panel{flex:1;min-height:0;padding:clamp(7px,.65vw,14px);display:flex;flex-direction:column}
+.bus-header,.bus-row{display:grid;grid-template-columns:minmax(60px,.7fr) minmax(0,1.7fr) minmax(70px,1fr);align-items:center;column-gap:clamp(7px,.6vw,14px)}
+.bus-header{padding:0 clamp(8px,.65vw,16px) clamp(4px,.34vw,9px);border-bottom:0;font-size:clamp(9px,.63vw,14px);font-weight:800;letter-spacing:.05em;color:#83a2ba}.bus-header span:last-child{text-align:right}
+.bus-list{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));flex:1;min-height:0;gap:0;padding-top:clamp(5px,.5vw,10px)}
+.bus-row{background:transparent;border:0;border-radius:0;padding:clamp(4px,.46vw,11px) clamp(8px,.65vw,16px);min-height:0}
+.bus-time{font-size:clamp(16px,1.23vw,29px);font-variant-numeric:tabular-nums;letter-spacing:-.035em;font-weight:850;color:var(--amber);white-space:nowrap}.bus-dest{font-size:clamp(13px,.96vw,21px);font-weight:750;line-height:1.15;overflow-wrap:anywhere}.bus-countdown{font-size:clamp(11px,.77vw,17px);color:var(--mint);font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.bus-countdown.tomorrow{color:#9eb6ca}
+/* Meniny a ďalšie info ostali v jedinom úzkom spodnom riadku. */
+.footer{display:flex;flex:0 0 clamp(36px,4.2vh,66px);align-items:center;gap:clamp(8px,.75vw,16px);background:#122338;border:1px solid #263d53;border-radius:10px;padding:5px 14px;overflow:hidden}
+.footer-pill{background:#187ea9;color:#fff;font-size:clamp(10px,.75vw,18px);font-weight:850;border-radius:6px;padding:5px 11px;letter-spacing:.045em}
+.ticker-mask{flex:1;min-width:0;overflow:hidden;white-space:nowrap}.ticker{display:inline-block;white-space:nowrap;color:#d6e3f2;font-size:clamp(13px,.96vw,22px);font-weight:600;animation:marquee 32s linear infinite;padding-left:100%}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.section-head h1,.section-head h2{font-size:clamp(13px,1.4vw,17px)}.hint{font-size:10px}.bus-header,.bus-row{grid-template-columns:65px minmax(0,1fr) 65px}.bus-time{font-size:17px}.bus-dest{font-size:13px}.bus-countdown{font-size:11px}}
+@media(max-width:780px) and (orientation:portrait){html,body{height:auto;overflow:auto}.mediahub{min-height:100vh;height:auto}.layout{display:flex;flex-direction:column}.news{height:55vh;min-height:340px}.sidebar{min-height:680px}.canteen{min-height:440px}.buses{min-height:300px}.day-block{overflow-y:auto}}
+
+/* Ak má prehliadač 4K skutočne ako 3840 CSS pixelov (nie 1920 pri DPR=2),
+   navyšujeme čitateľnosť; rozloženie ostáva rovnaké. */
+@media(min-width:2600px){
+  .section-head h1,.section-head h2{font-size:clamp(28px,1.18vw,47px)}
+  .hint{font-size:clamp(18px,.73vw,30px)}
+  #date{font-size:clamp(22px,.75vw,31px)}#clock{font-size:clamp(52px,2.12vw,88px)}
+  .day-header{font-size:clamp(24px,.94vw,38px)}
+  .menu-category-title{font-size:clamp(20px,.72vw,29px)}
+  .menu-item{font-size:clamp(21px,.78vw,31px)}.allergens{font-size:clamp(17px,.64vw,26px)}
+  
+  .bus-header{font-size:clamp(18px,.63vw,28px)}
+  .bus-time{font-size:clamp(30px,1.24vw,48px)}
+  .bus-dest{font-size:clamp(23px,.96vw,39px)}
+  .bus-countdown{font-size:clamp(20px,.78vw,31px)}
+  .footer-pill{font-size:clamp(19px,.75vw,30px)}
+  .ticker{font-size:clamp(25px,.96vw,39px)}
+}
+
+/* ----------------------------------------------------------------------
+   ČITATEĽNEJŠIE MENU + ODCHODY (november 2026)
+   Jednotná veľkosť hlavného textu v jedálni a v autobusovej tabuľke.
+   Zvýraznenie času odchodu zaisťuje tučné písmo a jantárová farba,
+   nie väčší font. Zmenšené vnútorné okraje nechajú viac miesta údajom.
+   ---------------------------------------------------------------------- */
+:root { --info-font: clamp(15px, 0.98vw, 22px); }
+.menu-item,
+.bus-time,
+.bus-dest,
+.bus-countdown { font-size: var(--info-font); }
+.menu-item { line-height: 1.32; padding: clamp(2px, .13vw, 4px) 0; gap: 5px; }
+.menu-food { hyphens: auto; }
+.day-header { font-size: clamp(16px, 1.12vw, 27px); margin-bottom: clamp(7px, .4vw, 12px); }
+.menu-category-title { font-size: clamp(12px, .8vw, 20px); margin-top: clamp(8px, .5vw, 14px); line-height: 1.18; }
+.allergens { font-size: clamp(11px, .7vw, 18px); }
+.menu-content { padding: clamp(7px, .56vw, 14px); }
+.day-block { padding: clamp(8px, .57vw, 15px); }
+.menu-days { gap: clamp(7px, .55vw, 14px); }
+/* Odchody: rámček má menej prázdneho miesta; riadky získajú šírku i výšku. */
+.buses .section-head { flex-basis: clamp(27px, 3vh, 55px); padding-bottom: clamp(4px, .42vh, 9px); }
+.buses-panel { padding: clamp(5px, .42vw, 12px); }
+.bus-header,
+.bus-row { grid-template-columns: minmax(62px, .72fr) minmax(0, 1.62fr) minmax(76px, 1fr); column-gap: clamp(5px, .45vw, 11px); }
+.bus-header { padding: 0 clamp(4px, .38vw, 9px) clamp(4px, .26vw, 7px); }
+.bus-row { padding: clamp(3px, .34vw, 9px) clamp(4px, .38vw, 9px); }
+.bus-dest { line-height: 1.12; }
+.bus-countdown { letter-spacing: -.025em; }
+@media (max-width: 1100px) {
+  .bus-header, .bus-row { grid-template-columns: minmax(56px, .72fr) minmax(0, 1.6fr) minmax(70px, 1fr); }
+  .bus-time, .bus-dest, .bus-countdown { font-size: var(--info-font); }
+}
+@media (min-width: 2600px) {
+  :root { --info-font: clamp(28px, .98vw, 42px); }
+  .menu-item, .bus-time, .bus-dest, .bus-countdown { font-size: var(--info-font); }
+  .day-header { font-size: clamp(29px, 1.12vw, 46px); }
+  .menu-category-title { font-size: clamp(23px, .8vw, 34px); }
+  .allergens { font-size: clamp(19px, .7vw, 29px); }
+}

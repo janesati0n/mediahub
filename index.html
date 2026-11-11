@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091625">
+  <title>MediaHub | ZŠ s MŠ M. R. Štefánika Budimír</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="js/clock.js"></script>
+  <script defer src="js/meniny-data.js"></script>
+  <script defer src="js/meniny.js"></script>
+  <script defer src="js/slideshow.js"></script>
+  <script defer src="js/canteen.js"></script>
+  <script defer src="js/buses.js"></script>
+</head>
+<body>
+  <div class="mediahub">
+    <!-- Jemná hlavička bez ďalších názvov a pásov. -->
+    <header class="topbar">
+      <img class="logo" src="logo.png" alt="Logo ZŠ s MŠ M. R. Štefánika">
+      <div class="datetime">
+        <div id="date">Načítavam dátum…</div>
+        <time id="clock">--:--:--</time>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Dominantné novinky: číselné PNG z priečinka plagaty/. -->
+      <section class="news" aria-label="NOVINKY A PODUJATIA">
+        <div class="section-head"><h1><span class="head-dot blue"></span>NOVINKY A PODUJATIA</h1><span id="poster-counter" class="hint">PLAGÁTY</span></div>
+        <div id="poster-stage" class="poster-stage">
+          <img id="poster-image" src="plagaty/1.png" alt="Školský plagát">
+          <div id="poster-empty" class="poster-empty" hidden>Vložte obrázky 1.png, 2.png, 3.png… do priečinka <b>plagaty</b>.</div>
+          <div class="poster-bar"><div id="poster-progress"></div></div>
+        </div>
+        <div class="poster-foot">
+          <div id="poster-dots" class="poster-dots" aria-label="Zobrazený plagát"></div>
+        </div>
+      </section>
+
+      <!-- Pravý stĺpec má jedáleň aj samostatný modul autobusov. -->
+      <div class="sidebar">
+        <section class="canteen" aria-label="Jedálny lístok">
+          <div class="section-head"><h2><span class="head-dot mint"></span>JEDÁLNY LÍSTOK</h2></div>
+          <div class="panel menu-panel">
+            <div id="menu-content" class="menu-content" aria-live="polite">
+              <div class="menu-message">Načítavam jedálny lístok…</div>
+            </div>
+          </div>
+        </section>
+        <section class="buses" aria-label="Odchody autobusov Budimír, ZŠ">
+          <div class="section-head"><h2><span class="head-dot amber"></span>ODCHODY AUTOBUSOV</h2><span class="hint bus-stop">BUDIMÍR, ZŠ</span></div>
+          <div class="panel buses-panel">
+            <div class="bus-header"><span>ODCHOD</span><span>SMER</span><span>ZOSTÁVA</span></div>
+            <div id="bus-list" class="bus-list" aria-live="off"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="footer">
+      <span class="footer-pill">DNES</span>
+      <div class="ticker-mask"><span id="ticker" class="ticker"></span></div>
+    </footer>
+  </div>
+</body>
+</html>
